@@ -19,18 +19,26 @@ export function useCarousel() {
         if (!emblaApi) return;
         onSelect();
         emblaApi.on('select', onSelect);
-        const handleKeyDown = (e: KeyboardEvent) => {
-          if(e.key === 'ArrowRight') {
+        const handleKeyDown = (e: KeyboardEvent | WheelEvent) => {
+          if(e instanceof KeyboardEvent && e.key === 'ArrowRight') {
             emblaApi.scrollNext();
           }
-          else if(e.key === 'ArrowLeft') {
+          else if(e instanceof KeyboardEvent && e.key === 'ArrowLeft') {
+            emblaApi.scrollPrev();
+          }
+          else if(e instanceof WheelEvent && e.deltaY > 0) {
+            emblaApi.scrollNext();
+          }
+          else if(e instanceof WheelEvent && e.deltaY < 0) {
             emblaApi.scrollPrev();
           }
         };
-        window.addEventListener('keydown', handleKeyDown);
+        window.addEventListener('keydown', handleKeyDown as EventListener);
+        window.addEventListener('wheel', handleKeyDown as EventListener);
         return () => {
           emblaApi.off('select', onSelect);
-          window.removeEventListener('keydown', handleKeyDown);
+          window.removeEventListener('keydown', handleKeyDown as EventListener);
+          window.removeEventListener('wheel', handleKeyDown as EventListener);
         };
       }, [emblaApi, onSelect]);
     
