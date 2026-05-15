@@ -1,0 +1,16 @@
+.embla__viewport {
+  overflow: hidden;
+  background-color: red;
+}
+
+.embla__container {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+}
+
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 350px;
+  
+}
